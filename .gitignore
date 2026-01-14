@@ -18,6 +18,7 @@ report/*.fdb_latexmk
 report/*.synctex.gz
 report/*.bbl
 report/*.blg
+report/*.pdf
 
 # OS / editor
 desktop.ini

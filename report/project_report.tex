@@ -291,17 +291,6 @@ They determine whether a neuron should be activated or not, allow the network to
 
     \item \textbf{Softmax:} The softmax activation function is distinctive because it is typically used exclusively in the output layer of a neural network, especially for multi-class classification tasks. Its role is to convert a set of $k$ real-valued outputs into a probability distribution over $k$ discrete, unordered class labels.
 
-    \begin{figure}[H]
-        \centering
-        \IfFileExists{../figure/softmax.png}{%
-            \includegraphics[width=0.6\textwidth]{../figure/softmax.png}%
-        }{%
-            \fbox{\parbox{0.6\textwidth}{\centering figure/softmax.png not found\\Please add the image to the figure folder.}}%
-        }
-        \caption{Softmax activation function}
-        \label{fig:softmax}
-    \end{figure}
-
     For example, in a classification problem where each input must be assigned to one of $k$ possible categories, the network will produce $k$ output values---one for each class. Applying the softmax function to these values, denoted as $v=[v_1, v_2, \ldots, v_k]$, transforms them into probabilities that sum to 1. The softmax function for the output is defined as:
     \[
     \mathrm{softmax}(v)_i = \frac{e^{v_i}}{\sum_{j=1}^{k} e^{v_j}}, \quad i=1,\ldots,k.
@@ -315,6 +304,17 @@ They determine whether a neuron should be activated or not, allow the network to
     for a single training instance, where $y$ is the target value and $\hat{y}$ is the predicted value. When it comes to probabilistic predictions for categorical data, the type of loss function used depends on whether the prediction is binary or multi-class.
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/SOFTMAX.png}{%
+        \includegraphics[width=0.6\textwidth]{../figure/SOFTMAX.png}%
+    }{%
+        \fbox{\parbox{0.6\textwidth}{\centering figure/SOFTMAX.png not found\\Please add the image to the figure folder.}}%
+    }
+    \caption{Softmax activation function}
+    \label{fig:softmax}
+\end{figure}
+
 \subsubsection{Common Loss Functions}\label{sssec:nn-loss}
 The choice of loss function is critical in defining the outputs in a way that is sensitive to the specific application.
 
@@ -327,12 +327,9 @@ for a single training instance, where $y$ is the target value and $\hat{y}$ is t
 When it comes to probabilistic predictions for categorical data, the type of loss function used depends on whether the prediction is binary or multi-class.
 
 \paragraph{Binary targets (logistic regression):}
-In this scenario, the observed value $y$ is assumed to be drawn from $\{-1,+1\}$, and the prediction $\hat{y}$ is obtained using a sigmoid activation function. This produces $\hat{y} \in (0,1)$, representing the probability that the observed value equals $+1$.
-
-The loss is then calculated as the negative log-likelihood (binary cross-entropy). If we map the label to $y'\in\{0,1\}$ via $y' = \frac{1+y}{2}$, the loss for one instance is:
-\[
-\mathcal{L}_{\text{bin}} = -\big(y'\log(\hat{y}) + (1-y')\log(1-\hat{y})\big).
-\]
+In this scenario, the observed value $y$ is assumed to be drawn from $\{-1,+1\}$, and the prediction $\hat{y}$ is obtained using a sigmoid activation function.
+This produces $\hat{y} \in (0,1)$, representing the probability that the observed value $y$ equals $1$.
+The loss is then calculated as the negative logarithm of $(y/2-0.5+\hat{y})$, which expresses the probability that the prediction is correct.
 
 \paragraph{Categorical targets:}
 For multi-class problems, if $y_1,\ldots,y_k$ are the probabilities of the $k$ classes (obtained through the softmax activation function), and the $r$-th class is the ground-truth class, then the loss for a single instance is given by:
