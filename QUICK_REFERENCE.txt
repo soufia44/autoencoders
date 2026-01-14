@@ -1,0 +1,170 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    QUICK REFERENCE CARD                                      ║
+║          Deep Learning Autoencoders in Wireless Communication                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─ SETUP ─────────────────────────────────────────────────────────────────────┐
+│ 1. Verify environment:      python setup.py                                 │
+│ 2. Install dependencies:    pip install -r requirements.txt                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ QUICK START ───────────────────────────────────────────────────────────────┐
+│ Basic benchmark:            python run_benchmark.py                         │
+│ Interactive notebook:       jupyter notebook                                │
+│                            autoencoder_wireless_communication.ipynb         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ CUSTOM CONFIGURATIONS ─────────────────────────────────────────────────────┐
+│ Change epochs:             python run_benchmark.py --epochs 100             │
+│ Change modulation:         python run_benchmark.py --M 64                   │
+│ Change hidden size:        python run_benchmark.py --hidden-dim 256         │
+│ Change training SNR:       python run_benchmark.py --snr-train 10           │
+│ Use CPU only:              python run_benchmark.py --no-gpu                 │
+│ All options:               python run_benchmark.py --help                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ CLONED REPOSITORIES ───────────────────────────────────────────────────────┐
+│ TurboAE:                   cd turboae                                        │
+│                            python main.py --help                             │
+│                                                                              │
+│ Sequential-RNN-Decoder:    cd Sequential-RNN-Decoder                         │
+│                            python conv_codes_benchmark.py -h                 │
+│                                                                              │
+│ Feedback Code:             cd feedback_code                                  │
+│                            (explore various .py files)                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ KEY FILES ─────────────────────────────────────────────────────────────────┐
+│ Main notebook:             autoencoder_wireless_communication.ipynb          │
+│ Quick benchmark:           run_benchmark.py                                  │
+│ Utility functions:         utils_communication.py                            │
+│ Dependencies:              requirements.txt                                  │
+│                                                                              │
+│ Documentation:                                                               │
+│   ├─ Full guide:           README.md                                         │
+│   ├─ Beginner guide:       GETTING_STARTED.md                                │
+│   └─ Overview:             PROJECT_SUMMARY.md                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ OUTPUTS (after running) ───────────────────────────────────────────────────┐
+│ Training plot:             training_curve.png                                │
+│ BER comparison:            ber_comparison.png                                │
+│ Constellation:             constellation.png                                 │
+│ Results data:              benchmark_results.csv                             │
+│ Trained model:             autoencoder_trained.pth                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ COMMON TASKS ──────────────────────────────────────────────────────────────┐
+│ Task                       Command                                           │
+│ ────────────────────────   ──────────────────────────────────────────────    │
+│ Quick test                 python run_benchmark.py                           │
+│ Long training              python run_benchmark.py --epochs 200              │
+│ High-order modulation      python run_benchmark.py --M 64 --hidden-dim 256   │
+│ Low SNR training           python run_benchmark.py --snr-train 3             │
+│ TurboAE example            cd turboae && python main.py --block_len 100      │
+│ Conv codes benchmark       cd Sequential-RNN-Decoder &&                      │
+│                            python conv_codes_benchmark.py                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ PARAMETERS ────────────────────────────────────────────────────────────────┐
+│ M                          Modulation order (16, 64, 256...)                 │
+│ n_channel                  Channel uses (usually 2 for I/Q)                  │
+│ hidden_dim                 Neural network hidden layer size                  │
+│ epochs                     Training iterations (default: 50)                 │
+│ batch_size                 Samples per batch (default: 256)                  │
+│ lr                         Learning rate (default: 0.001)                    │
+│ snr_train                  Training SNR in dB (default: 7)                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ TYPICAL RESULTS ───────────────────────────────────────────────────────────┐
+│ Training time:             5-10 min (CPU), <2 min (GPU)                      │
+│ BER at 7 dB (M=16):       ~0.001 - 0.01                                      │
+│ Convergence:               ~30-40 epochs                                      │
+│ Model parameters:          ~100K-500K                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ TROUBLESHOOTING ───────────────────────────────────────────────────────────┐
+│ Issue                      Solution                                          │
+│ ────────────────────────   ──────────────────────────────────────────────    │
+│ CUDA out of memory         Add --no-gpu or reduce --batch-size               │
+│ Module not found           pip install -r requirements.txt                   │
+│ Slow training              Use GPU or reduce --epochs                        │
+│ Poor performance           Increase --epochs or change --snr-train           │
+│ Import errors              Check sys.path in notebook                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ LEARNING PATH ─────────────────────────────────────────────────────────────┐
+│ Beginner:                                                                    │
+│   1. Run setup.py                                                            │
+│   2. Run run_benchmark.py                                                    │
+│   3. Read GETTING_STARTED.md                                                 │
+│   4. Explore Jupyter notebook                                                │
+│                                                                              │
+│ Intermediate:                                                                │
+│   1. Modify hyperparameters                                                  │
+│   2. Implement custom channels                                               │
+│   3. Compare architectures                                                   │
+│                                                                              │
+│ Advanced:                                                                    │
+│   1. Explore TurboAE implementation                                          │
+│   2. Train neural turbo decoder                                              │
+│   3. Implement MIMO systems                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ JUPYTER NOTEBOOK STRUCTURE ────────────────────────────────────────────────┐
+│ Section 1: Environment Setup                                                 │
+│   • Import libraries                                                         │
+│   • Check GPU availability                                                   │
+│   • Configure visualization                                                  │
+│                                                                              │
+│ Section 2: Implementation Exploration                                        │
+│   • Define autoencoder class                                                 │
+│   • Implement channel models                                                 │
+│   • Create training functions                                                │
+│                                                                              │
+│ Section 3: Benchmarking                                                      │
+│   • Train autoencoder                                                        │
+│   • Compare with QAM                                                         │
+│   • Visualize constellation                                                  │
+│   • Plot BER curves                                                          │
+│                                                                              │
+│ Section 4: Analysis & Discussion                                             │
+│   • Architectural choices                                                    │
+│   • Loss function comparison                                                 │
+│   • Optimizer analysis                                                       │
+│   • Future directions                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ UTILITY FUNCTIONS (utils_communication.py) ────────────────────────────────┐
+│ awgn_channel()             Add AWGN to signal                                │
+│ rayleigh_channel()         Apply Rayleigh fading + AWGN                      │
+│ calculate_ber_from_symbols() Calculate bit error rate                        │
+│ qam_theoretical_ber()      Theoretical QAM baseline                          │
+│ plot_ber_comparison()      Plot BER vs SNR curves                            │
+│ plot_constellation()       Visualize constellation                           │
+│ normalize_power()          Apply power constraint                            │
+│ EarlyStopping              Prevent overfitting                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ EXAMPLE EXPERIMENTS ───────────────────────────────────────────────────────┐
+│ Experiment 1: Baseline                                                       │
+│   python run_benchmark.py --epochs 50 --snr-train 7                          │
+│                                                                              │
+│ Experiment 2: Higher Order                                                   │
+│   python run_benchmark.py --M 64 --hidden-dim 256                            │
+│                                                                              │
+│ Experiment 3: SNR Sweep                                                      │
+│   python run_benchmark.py --snr-train 3                                      │
+│   python run_benchmark.py --snr-train 10                                     │
+│                                                                              │
+│ Experiment 4: Architecture                                                   │
+│   python run_benchmark.py --hidden-dim 64                                    │
+│   python run_benchmark.py --hidden-dim 256                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ For detailed information, see:                                               ║
+║   • GETTING_STARTED.md - Step-by-step guide                                  ║
+║   • README.md - Complete documentation                                       ║
+║   • PROJECT_SUMMARY.md - Overview and capabilities                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝

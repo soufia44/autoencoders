@@ -1,0 +1,961 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amsmath} % Ajouté pour les équations mathématiques
+\usepackage{amssymb} % Pour \mathbb, symboles mathématiques
+\usepackage{enumitem} % Ajouté pour un meilleur contrôle des listes
+\usepackage{booktabs} % Pour de meilleurs tableaux
+\usepackage{float} % Pour le placement forcé des figures
+\usepackage{listings}
+\usepackage{courier}
+
+% Configuration de la page
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Couleurs personnalisées
+\definecolor{titlecolor}{RGB}{0, 51, 102}
+\definecolor{linecolor}{RGB}{0, 102, 204}
+
+% Configuration de la table des matières
+\usepackage[titles]{tocloft}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftsecfont}{\normalfont\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\contentsname}{Table des Matières}
+
+% Hyperlinks (keep this near the end of the preamble)
+\usepackage[hidelinks]{hyperref}
+
+% Numbering to match OUTLINE style
+% Sections: 1, 2, 3... (Introduction/Bibliography stay unnumbered via \section*)
+% Subsections: 1-1, 1-2...
+% Subsubsections: a, b, c...
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesubsection}{\thesection-\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+
+% Do not print the section number in the heading (keeps counters for 1-1, 2-1...)
+% Keeps subsection/subsubsection numbering intact.
+\makeatletter
+\renewcommand{\@seccntformat}[1]{%
+    \ifstrequal{#1}{section}{}{% hide section number only
+        \csname the#1\endcsname\quad%
+    }%
+}
+\makeatother
+
+% Code listings
+\lstset{
+    basicstyle=\footnotesize\ttfamily,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    showstringspaces=false,
+    tabsize=4
+}
+
+\begin{document}
+
+% Page de garde
+\begin{titlepage}
+    \centering
+    
+    % Logo de l'université (à adapter)
+    \vspace*{1cm}
+    \IfFileExists{inpt.jpg}{%
+        \includegraphics[width=0.4\textwidth]{inpt.jpg}\\[1.5cm]
+    }{%
+        \fbox{\parbox[c][3cm][c]{0.4\textwidth}{\centering Logo: inpt.jpg manquant}}\\[1.5cm]
+    }
+    
+    % Nom de l'université/département
+    {\LARGE \textbf{Institut national des postes et télécommunications}}\\[0.2cm]
+    % Titre principal
+    \rule{\linewidth}{1.5pt}\\[0.4cm]
+    \vspace{0.2cm}
+    \parbox{0.95\textwidth}{\centering
+        {\Huge\bfseries\linespread{1.15}\selectfont\color{titlecolor}
+        DEEP LEARNING AUTOENCODERS\\[0.4cm]
+        FOR THE AIR INTERFACE OF MOBILE NETWORKS\par}
+        \vspace{0.9cm}
+        {\Large\bfseries\color{titlecolor}Project Report\par}
+    }
+    \vspace{0.4cm}
+    \rule{\linewidth}{1.5pt}\\[2cm]
+
+    % Informations sur l'étudiant
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        \Large
+        \textbf{Presented by: }\\[0.3cm]
+        \textbf{EL KARFI SOUFIA}\\[0.2cm]
+        \textbf{Presented to:}\\[0.3cm]
+        \textbf{Dr Benjillali Mustapha}\\[0.2cm]
+    \end{minipage} 
+    % Année académique
+    \vfill
+    {\Large \textbf{Année académique 2025-2026}}
+    
+\end{titlepage}
+
+\newpage
+% \maketitle is not used because we already have a custom title page above.
+
+\section*{OUTLINE}
+\noindent \hyperref[sec:introduction]{Introduction} \dotfill \pageref{sec:introduction}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \hyperref[sec:phase1]{Literature Review and Concept Understanding} \dotfill \pageref{sec:phase1}
+    \begin{enumerate}[label=\textbf{\arabic{enumi}-\arabic*}]
+        \item \hyperref[subsec:nn]{Artificial Neural Networks} \dotfill \pageref{subsec:nn}
+        \begin{enumerate}[label=\textbf{\alph*.}]
+            \item \hyperref[sssec:nn-general]{General Definition} \dotfill \pageref{sssec:nn-general}
+            \item \hyperref[sssec:nn-arch]{Network Architecture} \dotfill \pageref{sssec:nn-arch}
+            \item \hyperref[sssec:nn-activ]{Common Activation Functions} \dotfill \pageref{sssec:nn-activ}
+            \item \hyperref[sssec:nn-loss]{Common Loss Functions} \dotfill \pageref{sssec:nn-loss}
+            \item \hyperref[sssec:nn-learn]{Learning Process} \dotfill \pageref{sssec:nn-learn}
+        \end{enumerate}
+        \item \hyperref[subsec:ae]{Deep Learning Autoencoders} \dotfill \pageref{subsec:ae}
+        \begin{enumerate}[label=\textbf{\alph*.}]
+            \item \hyperref[sssec:ae-def]{Definition} \dotfill \pageref{sssec:ae-def}
+            \item \hyperref[sssec:ae-arch]{Autoencoder Architecture} \dotfill \pageref{sssec:ae-arch}
+            \item \hyperref[sssec:ae-types]{Types of Autoencoders} \dotfill \pageref{sssec:ae-types}
+        \end{enumerate}
+    \end{enumerate}
+    \item \hyperref[sec:phase2]{Practical Exploration of Existing Implementations} \dotfill \pageref{sec:phase2}
+    \begin{enumerate}[label=\textbf{\arabic{enumi}.\arabic*}]
+        \item \hyperref[sssec:phase2-excerpts]{Selected Code Excerpts} \dotfill \pageref{sssec:phase2-excerpts}
+        \item \hyperref[sssec:phase2-benchmark]{Reproducible Benchmark Implemented in This Project} \dotfill \pageref{sssec:phase2-benchmark}
+        \item \hyperref[sssec:phase2-results]{Results Obtained (BER vs SNR)} \dotfill \pageref{sssec:phase2-results}
+        \item \hyperref[sssec:phase2-figures]{Figures} \dotfill \pageref{sssec:phase2-figures}
+        \item \hyperref[sssec:phase2-code]{Code Used} \dotfill \pageref{sssec:phase2-code}
+    \end{enumerate}
+    \item \hyperref[sec:phase3]{Application to a Communication Chain} \dotfill \pageref{sec:phase3}
+    \begin{enumerate}[label=\textbf{\arabic{enumi}.\arabic*}]
+        \item \hyperref[sssec:phase3-chain]{End-to-End Communication Chain} \dotfill \pageref{sssec:phase3-chain}
+        \item \hyperref[sssec:phase3-training]{Training Procedure} \dotfill \pageref{sssec:phase3-training}
+        \item \hyperref[sssec:phase3-eval]{Evaluation Protocol} \dotfill \pageref{sssec:phase3-eval}
+    \end{enumerate}
+\end{enumerate}
+
+\noindent \hyperref[sec:biblio]{Bibliographic references} \dotfill \pageref{sec:biblio}
+
+\newpage
+
+\section*{INTRODUCTION}
+\phantomsection\label{sec:introduction}
+In mobile networks, the air interface refers to the wireless communication link between the User Equipment (UE) and the Base Station (BS). This interface is essential for enabling data transmission, but it also introduces many challenges due to signal degradation, interference, noise, and mobility. As a result, ensuring reliable and efficient communication over this interface is a key concern in modern wireless systems.
+
+Traditionally, the communication chain across the air interface is divided into three main parts:
+\begin{itemize}
+    \item On the transmitter side, the data is first compressed using source coding like Huffman coding, then protected with channel coding like convolutional or Turbo codes, and finally modulated into a signal format such as QPSK or OFDM.
+    \item The mobile channel introduces distortion, such as noise (AWGN), multipath fading as Rayleigh, and Doppler effects due to movement.
+    \item At the receiver, the signal is demodulated, decoded, and passed through equalization algorithms to reconstruct the original data as accurately as possible.
+\end{itemize}
+
+With the rise of deep learning, new methods are emerging that allow a more integrated and adaptive approach. In this project, we aim to understand how to build the entire chain of transmitter, mobile channel, and receiver using machine learning, in particular autoencoders.
+
+The key idea is to view the communication chain as one differentiable system that can be optimized end-to-end. Instead of designing each block (coding, modulation, detection, decoding) independently, we can train an autoencoder-like model to learn robust representations that adapt to channel impairments. This approach is especially attractive in scenarios where analytical modeling becomes difficult, or where the channel characteristics vary over time.
+
+In the following pages, we first review the necessary concepts of neural networks and autoencoders, then we connect these tools to wireless communication tasks. Finally, we implement and evaluate learning-based components using the provided codebases and benchmark scripts to compare performance under realistic channel conditions.
+
+\newpage
+
+\section{PHASE 1: LITERATURE REVIEW AND CONCEPT UNDERSTANDING}\label{sec:phase1}
+
+\subsection*{Abstract}
+This project begins with a basic review of autoencoders and neural networks to understand how they work in deep learning. This step is important because it helps us prepare for the practical part of the project.
+
+
+\subsection{ARTIFICIAL NEURAL NETWORKS}\label{subsec:nn}
+
+\subsubsection{General Definition}\label{sssec:nn-general}
+Neural networks are a type of machine learning model inspired by how the human brain works. Just like the brain is made up of connected cells called neurons, a neural network is made up of small units also called neurons connected to each other by weights.
+
+In the brain, learning happens when the strength of the connections between neurons changes depending on what we experience. In a neural network, learning happens in a similar way: the weights between neurons are adjusted based on examples we give the network during training.
+
+When we give the network input data like images, signals, or text, it processes that data step by step through its layers of neurons and tries to produce the correct output. If it makes a mistake, it learns from it by changing the weights to do better next time.
+
+Neural networks are powerful tools that can learn very complex relationships between inputs and outputs. That's why they are widely used in many areas from recognizing images to improving communication systems.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/neuron.png}{%
+        \includegraphics[width=0.6\textwidth]{../figure/neuron.png}%
+    }{%
+        \fbox{\parbox{0.6\textwidth}{\centering figure/neuron.png not found\\Please add the image to the figure folder.}}%
+    }
+    \caption{Biological Neuron vs. Artificial Neuron}
+    \label{fig:figure1}
+\end{figure}
+
+\subsubsection{Network Architecture}\label{sssec:nn-arch}
+\paragraph{The Perceptron:}
+A perceptron is the most basic type of neural network. It has one layer of inputs and a single output. Each input represents a characteristic of the data, and all are connected to the output by weights, which tell the network how important each input is. The perceptron takes all the inputs, multiplies them by their weights, adds them up, and then makes a decision. If the total is positive, it gives one result; if it is negative, it gives the other result.
+
+Initially, the weights are set randomly. As a result, the model may suffer from overfitting or underfitting. To minimize these errors a loss function is defined; it measures the deviation between the prediction and the actual label, and then updates the weights to reduce the loss over time.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/perceptron.png}{%
+        \includegraphics[width=0.65\textwidth]{../figure/perceptron.png}%
+    }{%
+        \fbox{\parbox{0.65\textwidth}{\centering figure/perceptron.png not found\\Please add the image to the figure folder.}}%
+    }
+    \caption{Perceptron architecture (single-layer neural model)}
+    \label{fig:perceptron}
+\end{figure}
+
+\paragraph{Multilayer Neural Networks:}
+Multilayer neural networks have more than just an input and an output; they include extra layers in between, called hidden layers. In a simple perceptron, only the output layer does any real computation; the input layer just passes the data forward. Everything the perceptron does is visible and easy to follow. But in multilayer networks, the hidden layers also perform computations, and what happens inside them isn't directly visible. These extra layers allow the network to learn more complex patterns and make better decisions.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/Multilayer-Neural-Networks.png}{%
+        \includegraphics[width=0.7\textwidth]{../figure/Multilayer-Neural-Networks.png}%
+    }{%
+        \fbox{\parbox{0.7\textwidth}{\centering figure/Multilayer-Neural-Networks.png not found\\Please add the image to the figure folder.}}%
+    }
+    \caption{Multilayer neural network (example of a deep architecture)}
+    \label{fig:multilayer_neural_networks}
+\end{figure}
+
+\subsubsection{Common Activation Functions}\label{sssec:nn-activ}
+Activation functions are a fundamental component in neural networks. They introduce non-linearity, allowing the network to learn complex patterns beyond simple linear relationships. Without them, no matter how many layers you stack, the output would always be a linear function of the input.
+
+They determine whether a neuron should be activated or not, allow the network to learn complex relationships in the data, and enable gradient-based optimization (like backpropagation) by being differentiable.
+
+\begin{itemize}
+    \item \textbf{Sigmoid Function:} One of the earliest and simplest activation functions is the Sigmoid function, which squashes input values into a range between 0 and 1. It's useful when you want to interpret outputs as probabilities, particularly in binary classification problems. However, it's rarely used in hidden layers nowadays because it tends to suffer from the vanishing gradient problem---where gradients become too small for the network to learn effectively---and it's not zero-centered, which can slow down learning.
+
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{../figure/sigmoid.png}{%
+            \includegraphics[width=0.6\textwidth]{../figure/sigmoid.png}%
+        }{%
+            \fbox{\parbox{0.6\textwidth}{\centering figure/sigmoid.png not found\\Please add the image to the figure folder.}}%
+        }
+        \caption{Sigmoid activation function}
+        \label{fig:sigmoid}
+    \end{figure}
+
+    \item \textbf{Hyperbolic Tangent (tanh):} A close cousin to sigmoid is the hyperbolic tangent function (tanh), which maps inputs to values between -1 and 1. It's zero-centered, which is an improvement over sigmoid, and often leads to faster convergence. Still, it can also suffer from vanishing gradients, especially in deeper networks.
+
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{../figure/tang.png}{%
+            \includegraphics[width=0.6\textwidth]{../figure/tang.png}%
+        }{%
+            \fbox{\parbox{0.6\textwidth}{\centering figure/tang.png not found\\Please add the image to the figure folder.}}%
+        }
+        \caption{Hyperbolic tangent (tanh) activation function}
+        \label{fig:tanh}
+    \end{figure}
+
+    \item \textbf{ReLU:} The rectified linear unit function (ReLU) has become the default activation for hidden layers; it outputs zero for any negative input and returns the input itself if it's positive. ReLU is lightweight to compute and helps reduce the vanishing gradient issue, which makes training deep neural networks more practical. However, it has a known limitation called the ``dying ReLU'' problem, where certain neurons become inactive by consistently outputting zero and no longer contribute to learning.
+
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{../figure/Relu-activation-function.png}{%
+            \includegraphics[width=0.6\textwidth]{../figure/Relu-activation-function.png}%
+        }{%
+            \fbox{\parbox{0.6\textwidth}{\centering figure/Relu-activation-function.png not found\\Please add the image to the figure folder.}}%
+        }
+        \caption{ReLU activation function}
+        \label{fig:relu}
+    \end{figure}
+
+    \item \textbf{Leaky ReLU:} Leaky ReLU (Leaky Rectified Linear Unit) is a variation of the standard ReLU activation function designed to address one of ReLU's main limitations: the ``dying ReLU'' problem. It introduces a small negative slope for inputs less than zero, allowing some gradient to pass through. This helps keep neurons active during training.
+
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{../figure/leaky-relu-activation-function.png}{%
+            \includegraphics[width=0.6\textwidth]{../figure/leaky-relu-activation-function.png}%
+        }{%
+            \fbox{\parbox{0.6\textwidth}{\centering figure/leaky-relu-activation-function.png not found\\Please add the image to the figure folder.}}%
+        }
+        \caption{Leaky ReLU activation function}
+        \label{fig:leakyrelu}
+    \end{figure}
+
+    \item \textbf{Softmax:} The softmax activation function is distinctive because it is typically used exclusively in the output layer of a neural network, especially for multi-class classification tasks. Its role is to convert a set of $k$ real-valued outputs into a probability distribution over $k$ discrete, unordered class labels.
+
+    \begin{figure}[H]
+        \centering
+        \IfFileExists{../figure/softmax.png}{%
+            \includegraphics[width=0.6\textwidth]{../figure/softmax.png}%
+        }{%
+            \fbox{\parbox{0.6\textwidth}{\centering figure/softmax.png not found\\Please add the image to the figure folder.}}%
+        }
+        \caption{Softmax activation function}
+        \label{fig:softmax}
+    \end{figure}
+
+    For example, in a classification problem where each input must be assigned to one of $k$ possible categories, the network will produce $k$ output values---one for each class. Applying the softmax function to these values, denoted as $v=[v_1, v_2, \ldots, v_k]$, transforms them into probabilities that sum to 1. The softmax function for the output is defined as:
+    \[
+    \mathrm{softmax}(v)_i = \frac{e^{v_i}}{\sum_{j=1}^{k} e^{v_j}}, \quad i=1,\ldots,k.
+    \]
+    An example of the softmax function with three outputs is shown, where $v_1$, $v_2$ and $v_3$ represent the raw scores produced by the final hidden layer. These values are transformed by the softmax function into probabilities corresponding to three distinct classes. Typically, the final hidden layer uses a linear (identity) activation function before passing its outputs to the softmax layer. It's important to note that the softmax layer itself does not have any trainable weights---its sole purpose is to convert the real-valued inputs into normalized probabilities. Each resulting value indicates the predicted probability of the input belonging to a specific class.
+
+    The choice of the loss function is critical in defining the outputs in a way that is sensitive to the specific application. For instance, least-squares regression for numeric outputs typically employs a simple squared loss of the form
+    \[
+    \mathcal{L}_{\text{sq}} = (y - \hat{y})^2
+    \]
+    for a single training instance, where $y$ is the target value and $\hat{y}$ is the predicted value. When it comes to probabilistic predictions for categorical data, the type of loss function used depends on whether the prediction is binary or multi-class.
+\end{itemize}
+
+\subsubsection{Common Loss Functions}\label{sssec:nn-loss}
+The choice of loss function is critical in defining the outputs in a way that is sensitive to the specific application.
+
+The choice of the loss function is critical in defining the outputs in a way that is sensitive to the specific application. For instance, least-squares regression for numeric outputs typically employs a simple squared loss of the form
+\[
+\mathcal{L}_{\text{sq}} = (y - \hat{y})^2
+\]
+for a single training instance, where $y$ is the target value and $\hat{y}$ is the predicted value.
+
+When it comes to probabilistic predictions for categorical data, the type of loss function used depends on whether the prediction is binary or multi-class.
+
+\paragraph{Binary targets (logistic regression):}
+In this scenario, the observed value $y$ is assumed to be drawn from $\{-1,+1\}$, and the prediction $\hat{y}$ is obtained using a sigmoid activation function. This produces $\hat{y} \in (0,1)$, representing the probability that the observed value equals $+1$.
+
+The loss is then calculated as the negative log-likelihood (binary cross-entropy). If we map the label to $y'\in\{0,1\}$ via $y' = \frac{1+y}{2}$, the loss for one instance is:
+\[
+\mathcal{L}_{\text{bin}} = -\big(y'\log(\hat{y}) + (1-y')\log(1-\hat{y})\big).
+\]
+
+\paragraph{Categorical targets:}
+For multi-class problems, if $y_1,\ldots,y_k$ are the probabilities of the $k$ classes (obtained through the softmax activation function), and the $r$-th class is the ground-truth class, then the loss for a single instance is given by:
+\[
+\mathcal{L} = -\log(y_r).
+\]
+This formulation corresponds to multinomial logistic regression and is commonly known as the cross-entropy loss. Binary logistic regression is, in fact, a special case of multinomial logistic regression when $k=2$. The key point to remember is that the nature of the output nodes, the activation function, and the loss function depend on the application at hand.
+
+\paragraph{Regression and Reconstruction Losses:}
+Regression losses are employed in tasks where the objective is to predict continuous values rather than discrete categories. They provide a quantitative measure of the discrepancy between predicted outputs and the actual target values. Two of the most widely used regression losses are:
+
+{\bfseries Mean Squared Error (MSE):}
+MSE computes the average of the squared differences between the predicted values and the true values. It is expressed as:
+\[
+\mathrm{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2.
+\]
+This formulation penalizes larger deviations more heavily, which makes MSE particularly sensitive to outliers.
+
+{\bfseries Mean Absolute Error (MAE):}
+MAE calculates the average of the absolute differences between the predicted values and the true values:
+\[
+\mathrm{MAE} = \frac{1}{n} \sum_{i=1}^{n} \lvert y_i - \hat{y}_i \rvert.
+\]
+Unlike MSE, MAE treats all errors equally, which makes it more robust in the presence of outliers.
+
+\subsubsection{Learning Process}\label{sssec:nn-learn}
+When a neural network starts learning, it doesn’t know anything about the problem—it begins with random weights and biases. These are just numbers that control how the input data is transformed as it flows through the layers. Randomizing them is important, because it gives each neuron a chance to learn something different instead of all producing the same output, and this is what we call the initialization of the parameters.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering Figure placeholder: parameter initialization / random weights and biases.}}
+    \caption{Parameter initialization (placeholder).}
+    \label{fig:learning-initialization}
+\end{figure}
+
+The first step in training is called forward propagation. Here, the input data moves through the network, layer by layer. Each neuron takes the inputs it receives, multiplies them by its weights, adds a bias, and then applies an activation function like ReLU, sigmoid, or softmax. This process repeats until the network produces an output—maybe a single value, a probability between 0 and 1, or even a whole set of probabilities if there are multiple classes.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering Figure placeholder: forward propagation through layers.}}
+    \caption{Forward propagation (placeholder).}
+    \label{fig:learning-forward}
+\end{figure}
+
+Once the network has made its prediction, it needs to figure out how close it came to the correct answer. That’s where the loss function comes in. The loss is a number that measures how wrong the prediction was. If it’s a regression problem, we might use mean squared error; if it’s a classification problem, we might use binary or categorical cross-entropy. The lower the loss, the better the prediction.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering Figure placeholder: loss calculation (MSE / cross-entropy).}}
+    \caption{Loss calculation (placeholder).}
+    \label{fig:learning-loss}
+\end{figure}
+
+The network then performs backpropagation, a process that calculates how much each weight and bias contributed to the error. Using the chain rule of calculus, the algorithm computes gradients—partial derivatives of the loss with respect to each parameter starting from the output layer and moving backwards toward the input layer. These gradients indicate the direction in which each parameter should be adjusted to reduce the loss.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering Figure placeholder: backpropagation and gradients.}}
+    \caption{Backpropagation (placeholder).}
+    \label{fig:learning-backprop}
+\end{figure}
+
+Finally, the optimizer steps in to update the parameters. Algorithms like stochastic gradient descent (SGD) or Adam adjust the weights slightly in the right direction, guided by the learning rate. This whole cycle—forward pass, loss calculation, backpropagation, and weight update—repeats over and over, often thousands of times. With each pass, the network gets a little better at its task until it can make accurate predictions on data it has never seen before.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.9\textwidth}{\centering Figure placeholder: optimizer update (SGD/Adam) and learning loop.}}
+    \caption{Optimizer update and iterative learning (placeholder).}
+    \label{fig:learning-optimizer}
+\end{figure}
+
+\subsection{DEEP LEARNING AUTOENCODERS}\label{subsec:ae}
+
+\subsubsection{Definition}\label{sssec:ae-def}
+Autoencoders are a type of neural network architecture in deep learning, mainly used for unsupervised learning and feature extraction. Their core idea is to compress input data into a lower-dimensional form and then reconstruct it back to its original state while minimizing the difference between the two. The system is built around two main components: the encoder, which transforms the input into a compact representation often referred to as the latent space or bottleneck, and the decoder, which rebuilds the data from this compressed form. Thanks to this design, autoencoders are particularly effective for tasks such as removing noise, reducing dimensionality, and detecting anomalies. They are widely applied in fields like image processing, where they excel at identifying meaningful features hidden within raw data and enhancing representation learning.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/autoencoder MONALISA.png}{%
+        \includegraphics[width=0.85\textwidth]{\detokenize{../figure/autoencoder MONALISA.png}}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/autoencoder MONALISA.png}}%
+    }
+    \caption{Illustration of an autoencoder (encoder--bottleneck--decoder) applied to an image.}
+    \label{fig:autoencoder-monalisa}
+\end{figure}
+
+\subsubsection{Autoencoder Architecture}\label{sssec:ae-arch}
+\begin{enumerate}
+    \item {\bfseries Encoder:}
+    The encoder reduces the size of the input data while keeping the most important information. It starts with an input layer where the raw data enters. Then, through hidden layers, the data is transformed using weights and activation functions to capture patterns and remove unnecessary details. Finally, the encoder produces a compact vector called the latent representation, which summarizes the key features of the input.
+
+    \item {\bfseries Bottleneck (Latent Space):}
+    This is the smallest layer in the network and represents the most compressed version of the data. It acts as a bottleneck, forcing the model to focus only on the most meaningful features. This helps the autoencoder learn the underlying structure of the data and generalize better.
+
+    \item {\bfseries Decoder:}
+    The decoder takes the compressed representation and rebuilds it back into the original form. Its hidden layers gradually expand the latent vector, and the output layer produces the reconstructed data. The goal is for this reconstruction to be as close as possible to the original input.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/architecture des autoencoder.png}{%
+        \includegraphics[width=0.90\textwidth]{\detokenize{../figure/architecture des autoencoder.png}}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/architecture des autoencoder.png}}%
+    }
+    \caption{Typical autoencoder architecture: encoder, bottleneck (latent space), and decoder.}
+    \label{fig:autoencoder-architecture}
+\end{figure}
+
+\subsubsection{Types of Autoencoders}\label{sssec:ae-types}
+\paragraph{Denoising Autoencoder}
+A denoising autoencoder is trained to reconstruct clean data from corrupted or noisy inputs. By deliberately adding noise or distortions during training, the model learns to focus on the essential features of the data rather than memorizing noise. This makes it useful for tasks such as noise removal and robust feature extraction.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/denoising-autoencoder-architecture.png}{%
+        \includegraphics[width=0.90\textwidth]{../figure/denoising-autoencoder-architecture.png}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/denoising-autoencoder-architecture.png}}%
+    }
+    \caption{Denoising autoencoder: reconstructing clean data from noisy input.}
+    \label{fig:dae-architecture}
+\end{figure}
+
+\paragraph{Sparse Autoencoder}
+Sparse autoencoders encourage only a small number of neurons to be active at a time, even though the hidden layer may contain more units than the input. Sparsity can be enforced by adjusting activation functions, zeroing out some hidden units, or adding a sparsity penalty to the loss function. This selective activation helps the model capture more meaningful and efficient representations of the data.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{\detokenize{../figure/- Sparse Autoencoder.png}}{%
+        \includegraphics[width=0.90\textwidth]{\detokenize{../figure/- Sparse Autoencoder.png}}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/- Sparse Autoencoder.png}}%
+    }
+    \caption{Sparse autoencoder: learning compact representations with sparse activations.}
+    \label{fig:sparse-ae}
+\end{figure}
+
+\paragraph{Contractive Autoencoder}
+A contractive autoencoder improves robustness by penalizing the sensitivity of the learned representation to small changes in the input. This penalty term, added to the training objective, ensures that the encoder produces stable and invariant features, reducing the risk of overfitting to noise.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/contractive-autoencoder.png}{%
+        \includegraphics[width=0.90\textwidth]{../figure/contractive-autoencoder.png}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/contractive-autoencoder.png}}%
+    }
+    \caption{Contractive autoencoder: enforcing robustness by reducing sensitivity to input perturbations.}
+    \label{fig:contractive-ae}
+\end{figure}
+
+\paragraph{Convolutional Autoencoder}
+Convolutional autoencoders use convolutional neural networks (CNNs) in both the encoder and decoder. The encoder extracts spatial features through convolutional layers, while the decoder reconstructs the data using deconvolution (or upsampling). They are particularly effective for image-related tasks such as reconstruction, denoising, and feature learning.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/The-overall-convolutional-autoencoder.png}{%
+        \includegraphics[width=0.90\textwidth]{../figure/The-overall-convolutional-autoencoder.png}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/The-overall-convolutional-autoencoder.png}}%
+    }
+    \caption{Convolutional autoencoder architecture for image data.}
+    \label{fig:conv-ae}
+\end{figure}
+
+\paragraph{Variational Autoencoder (VAE)}
+Variational autoencoders introduce probabilistic elements into the architecture. Instead of learning a fixed latent representation, they learn a distribution over the latent space, making them powerful for generative tasks. VAEs assume that data is generated by a probabilistic model and aim to approximate the distribution of latent variables using parameters from both the encoder and decoder. This allows them to generate new, realistic data such as images or text.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/vae_detailed.png}{%
+        \includegraphics[width=0.90\textwidth]{../figure/vae_detailed.png}%
+    }{%
+        \fbox{\parbox{0.9\textwidth}{\centering Missing file: ../figure/vae_detailed.png}}%
+    }
+    \caption{Variational autoencoder (VAE): probabilistic latent space and generative sampling.}
+    \label{fig:vae-detailed}
+\end{figure}
+
+\newpage
+
+\section{PHASE 2: PRACTICAL EXPLORATION OF EXISTING IMPLEMENTATIONS}\label{sec:phase2}
+
+\subsection*{Abstract}
+This part of the project examines real-world neural network implementations to connect theory with practice. We will import three main implementations to study how real research code organizes the communication chain, training loops, channel models, and evaluation. By testing and modifying existing models, we analyze how choices in architecture, loss functions, and optimization affect performance. The results highlight practical challenges and strategies for effective deployment.
+
+\paragraph{Remark}
+In Phase 2, we combine two complementary parts: (i) we inspect and reuse \emph{imported} research codebases (e.g., TurboAE, Sequential-RNN-Decoder, feedback scripts) to understand how real implementations organize the communication chain, training loops, channel models, and evaluation; and (ii) we run a small \emph{benchmark implemented in this project} (\texttt{run\_benchmark.py} and \texttt{utils\_communication.py}) to generate the CSV results and figures included in this report. This benchmark is a lightweight reproducible experiment and is not copied from the imported repositories.
+
+\subsection{Selected Code Excerpts}\label{sssec:phase2-excerpts}
+Below are short excerpts (illustrative only) taken from the imported repositories to explain the main ideas. The full code remains available in the project folders.
+
+\paragraph{TurboAE: modular selection of encoder/decoder (\texttt{turboae/main.py})}
+This excerpt shows how the repo selects different neural encoder/decoder implementations based on CLI arguments. It illustrates a typical research-code pattern: one training script can reproduce multiple experiments by switching modules.
+
+\begin{lstlisting}[language=Python]
+def import_enc(args):
+    # choose encoder
+    if args.encoder == 'TurboAE_rate3_rnn':
+        from encoders import ENC_interRNN as ENC
+    elif args.encoder in ['TurboAE_rate3_cnn', 'TurboAE_rate3_cnn_dense']:
+        from encoders import ENC_interCNN as ENC
+    elif args.encoder in ['Turbo_rate3_lte', 'Turbo_rate3_757']:
+        from encoders import ENC_TurboCode as ENC  # DeepTurbo, encoder not trainable.
+    else:
+        print('Unknown Encoder, stop')
+    return ENC
+
+def import_dec(args):
+    if args.decoder in ['TurboAE_rate3_cnn', 'TurboAE_rate3_cnn_dense']:
+        from decoders import DEC_LargeCNN as DEC
+    elif args.decoder == 'TurboAE_rate3_rnn':
+        from decoders import DEC_LargeRNN as DEC
+    elif args.decoder == 'nbcjr_rate3':
+        from decoders import NeuralTurbofyDec as DEC
+    return DEC
+\end{lstlisting}
+
+\paragraph{TurboAE: channel wrapper and interleaver logic (\texttt{turboae/channel\_ae.py})}
+This excerpt highlights the core “end-to-end” pipeline: generate codes with the encoder, apply a channel model (AWGN/fading/etc.), then decode. It also shows how an interleaver permutation can be applied consistently to encoder and decoder.
+
+\begin{lstlisting}[language=Python]
+class Channel_AE(torch.nn.Module):
+    def forward(self, input, fwd_noise):
+        # Setup Interleavers.
+        if self.args.is_same_interleaver == 1:
+            interleaver = RandInterlv.RandInterlv(self.args.block_len, 0)
+            p_array = interleaver.p_array
+            self.enc.set_interleaver(p_array)
+            self.dec.set_interleaver(p_array)
+
+        codes = self.enc(input)
+
+        # Setup channel mode:
+        if self.args.channel in ['awgn', 't-dist', 'radar', 'ge_awgn']:
+            received_codes = codes + fwd_noise
+        elif self.args.channel == 'fading':
+            fading_h = torch.sqrt(torch.randn(codes.shape)**2 + torch.randn(codes.shape)**2)
+            received_codes = fading_h * codes + fwd_noise
+        else:
+            received_codes = codes + fwd_noise
+
+        x_dec = self.dec(received_codes)
+        return x_dec, codes
+\end{lstlisting}
+
+\paragraph{TurboAE: training loop structure (\texttt{turboae/trainer.py})}
+This excerpt shows how random information bits are generated, corrupted by noise at a chosen SNR range, and then used to compute a loss for gradient descent. This is the “practical recipe” for learning channel codes end-to-end.
+
+\begin{lstlisting}[language=Python]
+def train(epoch, model, optimizer, args, use_cuda=False, mode='encoder'):
+    device = torch.device("cuda" if use_cuda else "cpu")
+    model.train()
+
+    for batch_idx in range(int(args.num_block/args.batch_size)):
+        optimizer.zero_grad()
+        X_train = torch.randint(0, 2, (args.batch_size, args.block_len, args.code_rate_k), dtype=torch.float)
+        noise_shape = (args.batch_size, args.block_len, args.code_rate_n)
+        fwd_noise = generate_noise(noise_shape, args,
+                                  snr_low=args.train_enc_channel_low,
+                                  snr_high=args.train_enc_channel_high,
+                                  mode=mode)
+        X_train, fwd_noise = X_train.to(device), fwd_noise.to(device)
+        output, code = model(X_train, fwd_noise)
+        output = torch.clamp(output, 0.0, 1.0)
+        loss = customized_loss(output, X_train, args, noise=fwd_noise, code=code)
+        loss.backward()
+        optimizer.step()
+\end{lstlisting}
+
+\paragraph{Sequential-RNN-Decoder: classical convolutional benchmark with Viterbi (\texttt{Sequential-RNN-Decoder/conv\_codes\_benchmark.py})}
+This excerpt illustrates the classical reference baseline: generate bits, convolutionally encode them (trellis), corrupt them with AWGN (or other noise), then decode with Viterbi. This kind of baseline is important to interpret deep-learning results.
+
+\begin{lstlisting}[language=Python]
+trellis1 = cc.Trellis(M, generator_matrix, feedback=feedback)
+
+message_bits = np.random.randint(0, 2, args.block_len)
+coded_bits = cc.conv_encode(message_bits, trellis1)
+
+received = corrupt_signal(coded_bits, noise_type=args.noise_type, sigma=test_sigmas[idx])
+decoded_bits = cc.viterbi_decode(received.astype(float), trellis1, tb_depth,
+                                 decoding_type='unquantized')
+decoded_bits = decoded_bits[:-int(M)]
+num_bit_errors = hamming_dist(message_bits, decoded_bits)
+\end{lstlisting}
+
+\paragraph{Feedback code (research scripts)}
+\begin{itemize}
+    \item Goal: explore communication strategies using feedback.
+    \item The folder contains multiple experiment scripts (different phases/variants) that can be reused as references for feedback-based setups.
+\end{itemize}
+
+\subsection{Reproducible Benchmark Implemented in This Project}\label{sssec:phase2-benchmark}
+To create a concrete and reproducible “Phase 2” experiment, we implemented a compact PyTorch autoencoder and compared it to a classical baseline.
+
+\paragraph{Code files}
+\begin{itemize}
+    \item \textbf{run\_benchmark.py}: trains an autoencoder at a fixed training SNR and evaluates BER over an SNR sweep.
+    \item \textbf{utils\_communication.py}: channel models (AWGN/Rayleigh), theoretical BER for QAM, BER computation, and plotting utilities.
+\end{itemize}
+
+\paragraph{Model description (baseline autoencoder)}
+\begin{itemize}
+    \item Input: one-hot vector of size $M$ (symbol classification problem).
+    \item Encoder: MLP that maps $M \rightarrow n_{\text{channel}}$ (2 real dimensions here, similar to I/Q).
+    \item Channel: AWGN layer applied at a chosen SNR (during training and test).
+    \item Decoder: MLP + softmax that outputs a probability over $M$ symbols.
+    \item Loss: cross-entropy between predicted symbol distribution and true symbol index.
+\end{itemize}
+
+\paragraph{Generated outputs}
+After running the benchmark, the following artifacts are produced and used in this report:
+\begin{itemize}
+    \item \texttt{training\_curve.png}: training loss vs epoch
+    \item \texttt{ber\_comparison.png}: BER vs SNR (autoencoder vs theoretical QAM)
+    \item \texttt{constellation.png}: learned constellation (encoded points)
+    \item \texttt{benchmark\_results.csv}: numeric results (SNR, BER)
+\end{itemize}
+
+\subsection{Results Obtained (BER vs SNR)}\label{sssec:phase2-results}
+Table~\ref{tab:benchmark-ber} reports the measured BER for the autoencoder and the theoretical BER of 16-QAM in AWGN.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}rcc@{}}
+\csname toprule\endcsname
+{\bfseries SNR (dB)} & \textbf{BER (Autoencoder)} & \textbf{BER (16-QAM theoretical)} \\
+\midrule
+-4  & 0.21425  & 0.2146947 \\
+-2  & 0.205875 & 0.1790301 \\
+0   & 0.194125 & 0.1391600 \\
+2   & 0.181125 & 0.09755935 \\
+4   & 0.165625 & 0.05861846 \\
+6   & 0.15325  & 0.02787131 \\
+8   & 0.130625 & 0.009247214 \\
+10  & 0.109625 & 0.001754151 \\
+12  & 0.084    & 0.0001386587 \\
+14  & 0.06625  & 0.000002763208 \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark results produced by \texttt{run\_benchmark.py} (short run).}
+\label{tab:benchmark-ber}
+\end{table}
+
+\paragraph{Discussion}
+In this short experiment, the learned autoencoder does not yet reach the theoretical 16-QAM curve. This is expected because:
+\begin{itemize}
+    \item the model is intentionally simple (small MLP instead of coding structures like interleavers/iterative decoding),
+    \item training was done for a limited number of epochs, and
+    \item training at a single SNR value can reduce generalization across the full SNR range.
+\end{itemize}
+Nevertheless, the experiment is valuable because it demonstrates the full pipeline (training + evaluation + plotting) and produces report-ready figures.
+
+\subsection{Figures}\label{sssec:phase2-figures}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{training_curve.png}{%
+        \includegraphics[width=0.8\textwidth]{training_curve.png}%
+    }{%
+        \fbox{\parbox{0.8\textwidth}{\centering training\_curve.png not found}}%
+    }
+    \caption{Training convergence. A decreasing curve indicates the model is learning to decode symbols under noise.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{ber_comparison.png}{%
+        \includegraphics[width=0.85\textwidth]{ber_comparison.png}%
+    }{%
+        \fbox{\parbox{0.85\textwidth}{\centering ber\_comparison.png not found}}%
+    }
+    \caption{BER vs SNR comparison. The theoretical 16-QAM curve decreases quickly with SNR, while the short-trained autoencoder remains higher; improving training (more epochs, curriculum over SNR, stronger architectures) should reduce the gap.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{constellation.png}{%
+        \includegraphics[width=0.75\textwidth]{constellation.png}%
+    }{%
+        \fbox{\parbox{0.75\textwidth}{\centering constellation.png not found}}%
+    }
+    \caption{Learned constellation. Each point corresponds to one symbol mapped into a 2D channel space (similar to I/Q). A well-separated constellation improves robustness to AWGN.}
+\end{figure}
+
+\subsection{Code Used}\label{sssec:phase2-code}
+This section includes the essential code used to reproduce the benchmark results and generate the figures included in Phase 2.
+
+\paragraph{Benchmark script: \texttt{run\_benchmark.py}}
+\lstinputlisting[language=Python]{../run_benchmark.py}
+
+\paragraph{Utilities: \texttt{utils\_communication.py}}
+\lstinputlisting[language=Python]{../utils_communication.py}
+
+\newpage
+
+\section{PHASE 3: APPLICATION TO A COMMUNICATION CHAIN}\label{sec:phase3}
+
+\subsection*{Abstract}
+In Phase 3, we will build an explicit transmitter--mobile channel--receiver chain using autoencoders. The transmitter will be modeled as an \emph{encoder network}, the receiver as a \emph{decoder network}, and the mobile channel as a differentiable layer combining AWGN, optional Rayleigh fading, and large-scale attenuation (path loss, with optional shadowing). We will train the full system end-to-end and evaluate performance using communication metrics (especially BER vs SNR). A reference implementation of this Phase 3 chain is provided in \texttt{run\_phase3\_chain.py}, which generates a BER vs SNR curve and a CSV of results.
+
+\subsection{End-to-End Communication Chain}\label{sssec:phase3-chain}
+We explicitly construct the communication chain as:
+\begin{center}
+    \csname textbf\endcsname{bits} $\rightarrow$ \textbf{encoder (transmitter)} $\rightarrow$ \textbf{mobile channel} $\rightarrow$ \textbf{decoder (receiver)} $\rightarrow$ \textbf{estimated bits}
+\end{center}
+
+\paragraph{Transmitter (encoder network)}
+Let $k$ be the number of information bits per message and $M=2^k$ the message alphabet size. In our simplified setting (as in the Phase 2 benchmark), the input can be represented as a one-hot vector $\mathbf{s}\in\{0,1\}^{M}$, and the transmitter is a neural encoder
+$$
+\mathbf{x} = f_{\theta}(\mathbf{s}) \in \mathbb{R}^{n},
+$$
+where $n$ is the number of real channel uses (typically $n=2$ to represent I/Q).
+
+To ensure a fair comparison, we enforce a power constraint (normalization) so that the average energy of $\mathbf{x}$ remains constant across training and evaluation.
+
+\paragraph{Mobile channel (differentiable layer)}
+Two common mobile-channel effects are used in this project:
+\begin{itemize}
+    \item \textbf{AWGN:} $\mathbf{y} = \mathbf{x} + \mathbf{n}$, where $\mathbf{n}\sim\mathcal{N}(0,\sigma^2\mathbf{I})$.
+    \item \textbf{Flat Rayleigh fading:} $\mathbf{y} = h\mathbf{x} + \mathbf{n}$, where $h$ is a random complex fading coefficient and $\mathbf{n}$ is AWGN.
+    \item \textbf{Doppler (phase rotation):} due to mobility, the baseband signal can experience a time-varying phase $e^{j2\pi f_D t}$.
+\end{itemize}
+
+\noindent\textbf{Code excerpt (mobile channel layer + Doppler):}
+\begin{lstlisting}[language=Python]
+def add_awgn_with_reference_power(clean_signal, reference_signal, snr_db, rng=None):
+    """Add AWGN such that SNR is defined w.r.t. reference_signal power."""
+    snr_linear = 10.0 ** (snr_db / 10.0)
+    ref_power = torch.mean(reference_signal**2)
+    noise_power = ref_power / snr_linear
+    noise_std = torch.sqrt(noise_power)
+
+    if rng is None:
+        noise = torch.randn_like(clean_signal) * noise_std
+    else:
+        noise = torch.randn(clean_signal.shape, generator=rng, device=clean_signal.device) * noise_std
+    return clean_signal + noise
+
+
+def mobile_channel(x, snr_db, channel, use_path_loss, distance_m, pl_cfg,
+                   doppler_hz=0.0, symbol_period_s=1e-3, rng=None):
+    """Mobile channel layer: path loss + fading + Doppler (phase) + AWGN."""
+    batch_size, _ = x.shape
+    alpha = path_loss_amplitude(distance_m, cfg=pl_cfg, rng=rng).to(x.device) if use_path_loss else torch.ones((batch_size,), device=x.device)
+    # (Rayleigh) complex fading and Doppler are applied inside the full implementation.
+    clean = x * alpha.unsqueeze(1)
+    y = add_awgn_with_reference_power(clean_signal=clean, reference_signal=x, snr_db=snr_db, rng=rng)
+    return y, {"alpha": alpha}
+\end{lstlisting}
+\paragraph{Adding path loss (large-scale attenuation)}
+In a mobile environment, the received signal also experiences \emph{path loss}, i.e., a distance-dependent attenuation of the average received power. A commonly used large-scale model is the log-distance path loss:
+$$
+\mathrm{PL}(d) = \mathrm{PL}(d_0) + 10\,n\,\log_{10}\!\left(\frac{d}{d_0}\right) + X_\sigma,
+$$
+where $d$ is the transmitter--receiver distance, $d_0$ is a reference distance, $n$ is the path-loss exponent, and $X_\sigma$ is a log-normal shadowing term.
+
+In baseband, this can be modeled as an amplitude scaling factor
+$$
+\alpha(d) = 10^{-\mathrm{PL}(d)/20},
+$$
+so the received signal becomes:
+\begin{itemize}
+    \item \textbf{AWGN + path loss:} $\mathbf{y} = \alpha(d)\,\mathbf{x} + \mathbf{n}$.
+    \item \textbf{Rayleigh + path loss:} $\mathbf{y} = \alpha(d)\,h\,\mathbf{x} + \mathbf{n}$.
+\end{itemize}
+These operations are differentiable, which allows backpropagation through the channel during training.
+
+\noindent\textbf{Code excerpt (path loss model):}
+\begin{lstlisting}[language=Python]
+@dataclass
+class PathLossConfig:
+    d0_m: float = 1.0
+    pl_d0_db: float = 30.0
+    n: float = 3.5
+    shadow_std_db: float = 0.0
+
+
+def path_loss_db(distance_m, cfg, rng=None):
+    distance_m = torch.clamp(distance_m, min=cfg.d0_m)
+    pl_db = cfg.pl_d0_db + 10.0 * cfg.n * torch.log10(distance_m / cfg.d0_m)
+    if cfg.shadow_std_db > 0:
+        shadow = torch.randn(pl_db.shape, generator=rng, device=pl_db.device) * cfg.shadow_std_db if rng is not None else torch.randn_like(pl_db) * cfg.shadow_std_db
+        pl_db = pl_db + shadow
+    return pl_db
+
+
+def path_loss_amplitude(distance_m, cfg, rng=None):
+    """alpha(d) = 10^{-PL(d)/20}."""
+    pl_db = path_loss_db(distance_m, cfg=cfg, rng=rng)
+    return torch.pow(10.0, -pl_db / 20.0)
+\end{lstlisting}
+
+\paragraph{Receiver (decoder network)}
+The receiver is a neural decoder
+$$
+\hat{\mathbf{s}} = g_{\phi}(\mathbf{y}),
+$$
+which outputs either (i) a probability distribution over the $M$ messages (softmax) or (ii) bitwise probabilities (sigmoid). The final decision is obtained by an \emph{argmax} (symbol decision) or thresholding (bit decision).
+
+In classical receivers, this stage typically includes channel estimation and \textbf{equalization} (e.g., compensating Rayleigh fading and Doppler rotation) before demodulation and decoding. In our Phase 3 implementation we include an explicit differentiable equalization step (assuming perfect CSI) before the neural decoder.
+
+\noindent\textbf{Code excerpt (end-to-end forward pass + equalization):}
+\begin{lstlisting}[language=Python]
+class Phase3Autoencoder(nn.Module):
+    def __init__(self, M=16, n_channel=2, hidden_dim=128):
+        super().__init__()
+        self.M = M
+        self.n_channel = n_channel
+        self.encoder = nn.Sequential(
+            nn.Linear(M, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, n_channel),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(n_channel, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, M),
+        )
+
+    def forward(self, one_hot, snr_db, channel, use_path_loss, distance_m, pl_cfg,
+                doppler_hz=0.0, symbol_period_s=1e-3, equalize=True, rng=None):
+        x = self.encoder(one_hot)
+        x_norm = normalize_power(x, power=1.0)
+        y, aux = mobile_channel(
+            x=x_norm, snr_db=snr_db, channel=channel,
+            use_path_loss=use_path_loss, distance_m=distance_m, pl_cfg=pl_cfg,
+            doppler_hz=doppler_hz, symbol_period_s=symbol_period_s, rng=rng,
+        )
+        if equalize:
+            y = equalize_received_iq(y, aux=aux)
+        logits = self.decoder(y)
+        return logits, x_norm, aux
+\end{lstlisting}
+
+\paragraph{Autoencoder interpretation}
+The complete chain $g_{\phi}(\cdot)\circ \text{Channel}(\cdot)\circ f_{\theta}(\cdot)$ forms an autoencoder: it compresses the input message into a low-dimensional channel representation, then reconstructs it after channel corruption.
+
+In practice, the imported repositories already implement this “chain as a model” (e.g., TurboAE connects encoder, channel, and decoder in a single \texttt{forward()} pass, as illustrated in Phase 2). Phase 3 makes this chain explicit and ties it to a reproducible evaluation protocol under mobile-channel conditions.
+
+\subsection{Training Procedure}\label{sssec:phase3-training}
+The training loop follows the same principle as in Phase 2, but we now emphasize the full transmitter--channel--receiver chain:
+\begin{itemize}
+    \item \textbf{Data generation}: generate random messages each iteration (no fixed dataset). For the $M$-ary setting, sample message indices $m\in\{0,\dots,M-1\}$ and convert to one-hot vectors.
+    \item \textbf{Forward pass}: compute $\mathbf{x}=f_{\theta}(\mathbf{s})$, apply the channel layer to obtain $\mathbf{y}$, then compute $\hat{\mathbf{s}}=g_{\phi}(\mathbf{y})$.
+    \item \textbf{SNR strategy}: either train at one SNR (simple but less robust) or sample SNR from a range to improve generalization.
+    \item \textbf{Power constraint}: normalize $\mathbf{x}$ (average power) so that the network cannot “cheat” by transmitting with arbitrarily large energy.
+    \item \textbf{Loss}: cross-entropy between predicted symbol distribution and the true symbol index (or bitwise BCE if predicting bits).
+\end{itemize}
+
+\noindent\textbf{Code excerpt (training loop core):}
+\begin{lstlisting}[language=Python]
+def train(model, device, epochs, lr, snr_train_db, channel, use_path_loss,
+          distance_m, d_min_m, d_max_m, random_distance, pl_cfg,
+          batch_size, repeats, seed):
+    model.to(device)
+    model.train()
+    optimizer = optim.Adam(model.parameters(), lr=lr)
+    criterion = nn.CrossEntropyLoss()
+    loader = build_training_loader(M=model.M, repeats=repeats, batch_size=batch_size)
+    rng = torch.Generator(device=device)
+    rng.manual_seed(seed)
+
+    losses = []
+    for _ in tqdm(range(epochs), desc="Phase 3 training"):
+        running = 0.0
+        for one_hot, labels in loader:
+            one_hot, labels = one_hot.to(device), labels.to(device)
+            d = torch.empty((one_hot.shape[0],), device=device).uniform_(d_min_m, d_max_m, generator=rng) if random_distance else torch.full((one_hot.shape[0],), float(distance_m), device=device)
+            optimizer.zero_grad()
+            logits, _, _ = model(one_hot=one_hot, snr_db=snr_train_db, channel=channel,
+                                 use_path_loss=use_path_loss, distance_m=d, pl_cfg=pl_cfg, rng=rng)
+            loss = criterion(logits, labels)
+            loss.backward()
+            optimizer.step()
+            running += float(loss.item())
+        losses.append(running / len(loader))
+    return losses
+\end{lstlisting}
+
+This setup makes the chain differentiable and lets us optimize the transmitter and receiver jointly (learned transceiver), or fix a classical transmitter and train only a neural receiver.
+
+\subsection{Evaluation Protocol}\label{sssec:phase3-eval}
+After training, the model is evaluated by sweeping the test SNR and computing BER:
+\begin{itemize}
+    \item For each SNR point, generate a large number of random messages, pass them through the trained chain, and compute the BER.
+    \item Compare against at least one classical reference (e.g., theoretical QAM in AWGN, or a convolutional/Turbo baseline when available).
+    \item Report results as a BER vs SNR curve (log-scale BER) to visualize the “waterfall” behavior.
+\end{itemize}
+
+For a mobile-channel evaluation, we repeat the same sweep under fading (e.g., Rayleigh) and analyze the gap relative to AWGN.
+
+\noindent\textbf{Code excerpt (BER evaluation sweep):}
+\begin{lstlisting}[language=Python]
+@torch.no_grad()
+def evaluate_ber(model, device, snr_range_db, num_samples,
+                 channel, use_path_loss, distance_m, pl_cfg, seed):
+    model.to(device)
+    model.eval()
+    rng = torch.Generator(device=device)
+    rng.manual_seed(seed)
+
+    ber_values = []
+    for snr_db in tqdm(snr_range_db, desc="Phase 3 eval (SNR)"):
+        labels = torch.randint(0, model.M, (num_samples,), generator=rng, device=device)
+        one_hot = torch.zeros(num_samples, model.M, device=device)
+        one_hot[torch.arange(num_samples, device=device), labels] = 1
+        d = torch.full((num_samples,), float(distance_m), device=device)
+
+        logits, _, _ = model(one_hot=one_hot, snr_db=float(snr_db), channel=channel,
+                             use_path_loss=use_path_loss, distance_m=d, pl_cfg=pl_cfg, rng=rng)
+        preds = torch.argmax(logits, dim=1)
+        ber, _ = calculate_ber_from_symbols(labels, preds, model.M)
+        ber_values.append(ber)
+    return ber_values
+\end{lstlisting}
+
+\paragraph{Phase 3 implementation (Python)}
+The Phase 3 implementation is provided in \texttt{run\_phase3\_chain.py}. In this report we show the most relevant excerpts next to the corresponding paragraphs (transmitter/channel/receiver, training, evaluation) instead of listing the entire file.
+
+\section*{BIBLIOGRAPHIC REFERENCES}
+\phantomsection\label{sec:biblio}
+\textit{(To be completed with relevant literature.)}
+
+\end{document}
