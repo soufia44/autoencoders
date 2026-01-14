@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.lof
+report/*.lot
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+
+# OS / editor
+desktop.ini
+
+# Do not publish copyrighted book PDFs
+book/*.pdf
