@@ -331,6 +331,17 @@ In this scenario, the observed value $y$ is assumed to be drawn from $\{-1,+1\}$
 This produces $\hat{y} \in (0,1)$, representing the probability that the observed value $y$ equals $1$.
 The loss is then calculated as the negative logarithm of $(y/2-0.5+\hat{y})$, which expresses the probability that the prediction is correct.
 
+\begin{figure}[H]
+    \centering
+    \IfFileExists{../figure/binary.jpg}{%
+        \includegraphics[width=0.75\textwidth]{../figure/binary.jpg}%
+    }{%
+        \fbox{\parbox{0.75\textwidth}{\centering figure/binary.jpg not found\\Please add the image to the figure folder.}}%
+    }
+    \caption{Binary targets (logistic regression) illustration}
+    \label{fig:binarytargets}
+\end{figure}
+
 \paragraph{Categorical targets:}
 For multi-class problems, if $y_1,\ldots,y_k$ are the probabilities of the $k$ classes (obtained through the softmax activation function), and the $r$-th class is the ground-truth class, then the loss for a single instance is given by:
 \[
